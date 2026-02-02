@@ -1,0 +1,21 @@
+{
+  "name": "free-providers",
+  "version": "1.0.0",
+  "description": "Free API providers for AI Money Projects",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test-llm": "npx tsx test-llm.ts",
+    "test-tts": "npx tsx test-tts.ts",
+    "install-deps": "pip install edge-tts gtts"
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.19",
+    "tsx": "^4.7.0"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "p2-trivia-facts",
+  "version": "1.0.0",
+  "description": "AI-powered trivia and facts video generator for YouTube/TikTok",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "generate:fact": "tsx src/cli/generate-fact.ts",
+    "generate:script": "tsx src/cli/generate-script.ts",
+    "generate:audio": "tsx src/cli/generate-audio.ts",
+    "generate:video": "tsx src/cli/generate-video.ts",
+    "generate:full": "tsx src/cli/generate-full.ts",
+    "db:seed": "tsx src/cli/seed-database.ts",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "trivia",
+    "facts",
+    "youtube",
+    "tiktok",
+    "video-generation",
+    "ai",
+    "elevenlabs",
+    "openai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "openai": "^4.28.0",
+    "axios": "^1.6.7",
+    "dotenv": "^16.4.1",
+    "fluent-ffmpeg": "^2.1.2",
+    "uuid": "^9.0.1",
+    "zod": "^3.22.4",
+    "winston": "^3.11.0",
+    "p-queue": "^8.0.1",
+    "sharp": "^0.33.2"
+  },
+  "devDependencies": {
+    "@types/fluent-ffmpeg": "^2.1.24",
+    "@types/node": "^20.11.16",
+    "@types/uuid": "^9.0.8",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

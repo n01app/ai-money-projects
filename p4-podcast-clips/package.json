@@ -1,0 +1,49 @@
+{
+  "name": "p4-podcast-clips",
+  "version": "1.0.0",
+  "description": "Podcast Clip Factory - Extract viral moments from podcasts for social media",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "ingest": "tsx src/cli/ingest.ts",
+    "transcribe": "tsx src/cli/transcribe.ts",
+    "analyze": "tsx src/cli/analyze.ts",
+    "clip": "tsx src/cli/clip.ts",
+    "process": "tsx src/cli/process.ts",
+    "pipeline": "tsx src/cli/full-pipeline.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5",
+    "fluent-ffmpeg": "^2.1.3",
+    "nanoid": "^5.0.7",
+    "openai": "^4.52.0",
+    "ora": "^8.0.1",
+    "p-limit": "^5.0.0",
+    "rss-parser": "^3.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/fluent-ffmpeg": "^2.1.24",
+    "@types/node": "^20.14.9",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "podcast",
+    "clips",
+    "viral",
+    "social-media",
+    "ai",
+    "whisper",
+    "gpt-4",
+    "ffmpeg"
+  ]
+}

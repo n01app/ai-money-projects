@@ -1,0 +1,16 @@
+# Python dependencies for video processing
+moviepy==1.0.3
+numpy>=1.24.0
+Pillow>=10.0.0
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.8
+decorator>=4.0.2
+proglog>=0.1.10
+tqdm>=4.65.0
+
+# Optional: for advanced audio processing
+# pydub>=0.25.1
+# scipy>=1.10.0
+
+# Optional: for better performance
+# opencv-python>=4.8.0

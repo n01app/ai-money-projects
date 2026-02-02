@@ -1,0 +1,40 @@
+{
+  "name": "p5-trend-threads",
+  "version": "1.0.0",
+  "description": "Trend-to-Thread Pipeline - Monitor Google Trends and generate Twitter threads",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "monitor": "tsx src/cli/monitor.ts",
+    "generate": "tsx src/cli/generate.ts",
+    "test-trends": "tsx src/cli/test-trends.ts"
+  },
+  "keywords": [
+    "google-trends",
+    "twitter",
+    "threads",
+    "gpt-4",
+    "automation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "google-trends-api": "^4.9.2",
+    "openai": "^4.28.0",
+    "twitter-api-v2": "^1.15.2",
+    "dotenv": "^16.4.1",
+    "zod": "^3.22.4",
+    "axios": "^1.6.7",
+    "date-fns": "^3.3.1",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.16",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0"
+  }
+}

@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.local
+
+# Output files
+output/
+temp/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Assets (large files)
+assets/backgrounds/*.mp4
+assets/backgrounds/*.mov
+assets/music/*.mp3
+assets/music/*.wav
+
+# Keep asset directories
+!assets/backgrounds/.gitkeep
+!assets/music/.gitkeep
+!assets/fonts/.gitkeep
