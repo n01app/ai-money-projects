@@ -1,9 +1,16 @@
 /**
  * Shared Configuration for AI Money Projects
+ * 
+ * Loads credentials from master .env (../../.env or ../.env or ./.env)
  */
 
 import dotenv from 'dotenv';
-dotenv.config();
+import { resolve } from 'path';
+
+// Load .env from multiple possible locations
+dotenv.config({ path: resolve(process.cwd(), '../../.env') });   // vibe-ai/.env
+dotenv.config({ path: resolve(process.cwd(), '../.env') });      // parent
+dotenv.config();                                                    // local
 
 export const config = {
   // OpenAI
@@ -16,8 +23,13 @@ export const config = {
   // ElevenLabs TTS
   elevenlabs: {
     apiKey: process.env.ELEVENLABS_API_KEY || '',
-    voiceId: 'EXAVITQu4vr4xnSDxMaL', // Default voice (Sarah)
+    voiceId: process.env.ELEVENLABS_VOICE_ID || '21m00Tcm4TlvDq8ikWAM',
     model: 'eleven_multilingual_v2',
+  },
+
+  // Pexels (Stock Photos & Videos)
+  pexels: {
+    apiKey: process.env.PEXELS_API_KEY || '',
   },
 
   // Reddit
@@ -38,9 +50,30 @@ export const config = {
     bearerToken: process.env.TWITTER_BEARER_TOKEN || '',
   },
 
-  // YouTube
+  // YouTube (OAuth 2.0 + API)
   youtube: {
+    clientId: process.env.YOUTUBE_CLIENT_ID || '',
+    clientSecret: process.env.YOUTUBE_CLIENT_SECRET || '',
+    refreshToken: process.env.YOUTUBE_REFRESH_TOKEN || '',
     apiKey: process.env.YOUTUBE_API_KEY || '',
+    // Backup account
+    clientId2: process.env.YOUTUBE_CLIENT_ID_2 || '',
+    clientSecret2: process.env.YOUTUBE_CLIENT_SECRET_2 || '',
+  },
+
+  // TikTok (Content Posting API)
+  tiktok: {
+    clientKey: process.env.TIKTOK_CLIENT_KEY || '',
+    clientSecret: process.env.TIKTOK_CLIENT_SECRET || '',
+    accessToken: process.env.TIKTOK_ACCESS_TOKEN || '',
+    openId: process.env.TIKTOK_OPEN_ID || '',
+    refreshToken: process.env.TIKTOK_REFRESH_TOKEN || '',
+  },
+
+  // Instagram (Graph API -- requires Meta Business setup)
+  instagram: {
+    accessToken: process.env.INSTAGRAM_ACCESS_TOKEN || '',
+    businessAccountId: process.env.INSTAGRAM_BUSINESS_ACCOUNT_ID || '',
   },
 
   // Storage
@@ -63,5 +96,15 @@ export const config = {
     assets: './assets',
   },
 };
+
+/** Check which platforms have credentials configured */
+export function getAvailablePlatforms(): string[] {
+  const platforms: string[] = [];
+  if (config.youtube.clientId && config.youtube.refreshToken) platforms.push('youtube');
+  if (config.tiktok.clientKey && config.tiktok.accessToken) platforms.push('tiktok');
+  if (config.instagram.accessToken && config.instagram.businessAccountId) platforms.push('instagram');
+  if (config.twitter.apiKey && config.twitter.accessToken) platforms.push('twitter');
+  return platforms;
+}
 
 export default config;
